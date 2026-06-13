@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+  Hospital Management System — Ruby Red & Charcoal
+   ============================================================ */
+:root {
+  --surface-base: #0f172a;
+  --surface-elevated: #1e293b;
+  --surface-overlay: #334155;
+
+  --gold-primary: #e11d48;
+  --gold-light: #fb7185;
+  --gold-muted: #f43f5e;
+  --gold-dark: #be123c;
+
+  --sky-primary: #6366f1;
+  --sky-light: #818cf8;
+  --sky-muted: #4f46e5;
+  --sky-dark: #4338ca;
+
+  --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #be123c10 100%);
+  --gradient-card: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  --gradient-gold: linear-gradient(90deg, #be123c 0%, #e11d48 50%, #be123c 100%);
+  --gradient-sidebar: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-default: #334155;
+  --border-gold: rgba(225, 29, 72, 0.2);
+  --border-sky: rgba(99, 102, 241, 0.2);
+
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-error: #f43f5e;
+  --status-info: #6366f1;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 0 24px rgba(225, 29, 72, 0.3);
+  --shadow-sky: 0 0 24px rgba(99, 102, 241, 0.2);
+}
+
+* {
+  border-color: var(--border-default);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv01';
+}
+
+/* Ambient clinical aura */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(225, 29, 72, 0.1), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 110%, rgba(99, 102, 241, 0.05), transparent 55%);
+}
+
+/* Subtle depth grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--text-inverse);
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 29, 72, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 29, 72, 0.4);
+}
+
+@layer components {
+  .bezel {
+    @apply rounded-[20px] p-1.5;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.6));
+    box-shadow:
+      var(--shadow-sm),
+      inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-gold);
+  }
+  .bezel-core {
+    @apply rounded-[14px];
+    background: var(--surface-elevated);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.02);
+  }
+
+  .focus-gold {
+    @apply outline-none ring-2 ring-offset-2;
+    --tw-ring-color: rgba(225, 29, 72, 0.4);
+    --tw-ring-offset-color: var(--surface-base);
+  }
+}
+
+@layer utilities {
+  .ease-spring {
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
